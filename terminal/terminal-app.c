@@ -691,14 +691,22 @@ parse_geometry (const char *string,
 
 
 /* Present the window. On X11 use the time of the last user interaction, so the
- * focus stealing prevention of the window manager lets the window through. */
+ * focus stealing prevention of the window manager lets the window through.
+ * If no user time is known, fall back to gtk_window_present() which can use
+ * the startup notification timestamp set on the window. */
 static void
 terminal_app_present_window (GtkWindow *window)
 {
 #ifdef ENABLE_X11
   if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (GTK_WIDGET (window))))
-    gtk_window_present_with_time (window,
-                                  gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window))));
+    {
+      guint32 timestamp = gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window)));
+
+      if (timestamp != 0)
+        gtk_window_present_with_time (window, timestamp);
+      else
+        gtk_window_present (window);
+    }
   else
 #endif
     gtk_window_present (window);

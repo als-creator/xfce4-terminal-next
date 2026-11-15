@@ -48,4 +48,6 @@ package() {
 
     install -Dm644 packaging/xfce4-terminal-next.desktop \
         "$pkgdir/usr/local/share/applications/xfce4-terminal-next.desktop"
+    install -Dm644 packaging/xfce4-terminal-next-helper.desktop \
+        "$pkgdir/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop"
 }
