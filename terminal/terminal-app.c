@@ -690,17 +690,41 @@ parse_geometry (const char *string,
 
 
 
-/* Present the window. On X11 use the time of the last user interaction, so the
- * focus stealing prevention of the window manager lets the window through.
- * If no user time is known, fall back to gtk_window_present() which can use
- * the startup notification timestamp set on the window. */
+/* Present the window. On X11, prefer the activation timestamp from the window's
+ * startup notification id (remote launches carry it in DESKTOP_STARTUP_ID), then
+ * the time of the last user interaction known to this display, so the focus
+ * stealing prevention of the window manager lets the window through.
+ * If no timestamp is known, fall back to gtk_window_present() which can still
+ * use the startup notification id set on the window. */
 static void
 terminal_app_present_window (GtkWindow *window)
 {
 #ifdef ENABLE_X11
   if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (GTK_WIDGET (window))))
     {
-      guint32 timestamp = gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window)));
+      guint32 timestamp = 0;
+      gchar *startup_id = NULL;
+
+      g_object_get (G_OBJECT (window), "startup-id", &startup_id, NULL);
+      if (startup_id != NULL)
+        {
+          const gchar *timestr = g_strrstr (startup_id, "_TIME");
+
+          if (timestr != NULL)
+            {
+              gchar *end;
+
+              timestr += 5;
+              errno = 0;
+              timestamp = (guint32) strtoul (timestr, &end, 0);
+              if (end == timestr || errno != 0)
+                timestamp = 0;
+            }
+          g_free (startup_id);
+        }
+
+      if (timestamp == 0)
+        timestamp = gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window)));
 
       if (timestamp != 0)
         gtk_window_present_with_time (window, timestamp);
