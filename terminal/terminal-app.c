@@ -707,10 +707,24 @@ terminal_app_present_window (GtkWindow *window)
       if (timestamp == 0)
         timestamp = gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window)));
 
+      gtk_window_deiconify (window);
+
       if (timestamp != 0)
-        gtk_window_present_with_time (window, timestamp);
+        {
+          GdkWindow *gdk_window = gtk_widget_get_window (GTK_WIDGET (window));
+
+          gtk_window_present_with_time (window, timestamp);
+          if (gdk_window != NULL)
+            {
+              gdk_x11_window_set_user_time (gdk_window, timestamp);
+              gdk_window_raise (gdk_window);
+              gdk_window_focus (gdk_window, timestamp);
+            }
+        }
       else
-        gtk_window_present (window);
+        {
+          gtk_window_present (window);
+        }
     }
   else
 #endif
