@@ -702,26 +702,7 @@ terminal_app_present_window (GtkWindow *window)
 #ifdef ENABLE_X11
   if (GDK_IS_X11_DISPLAY (gtk_widget_get_display (GTK_WIDGET (window))))
     {
-      guint32 timestamp = 0;
-      gchar *startup_id = NULL;
-
-      g_object_get (G_OBJECT (window), "startup-id", &startup_id, NULL);
-      if (startup_id != NULL)
-        {
-          const gchar *timestr = g_strrstr (startup_id, "_TIME");
-
-          if (timestr != NULL)
-            {
-              gchar *end;
-
-              timestr += 5;
-              errno = 0;
-              timestamp = (guint32) strtoul (timestr, &end, 0);
-              if (end == timestr || errno != 0)
-                timestamp = 0;
-            }
-          g_free (startup_id);
-        }
+      guint32 timestamp = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (window), "startup-timestamp"));
 
       if (timestamp == 0)
         timestamp = gdk_x11_display_get_user_time (gtk_widget_get_display (GTK_WIDGET (window)));
@@ -734,6 +715,31 @@ terminal_app_present_window (GtkWindow *window)
   else
 #endif
     gtk_window_present (window);
+}
+
+
+
+static guint32
+terminal_app_timestamp_from_startup_id (const gchar *startup_id)
+{
+  const gchar *timestr;
+  guint32 timestamp;
+  gchar *end;
+
+  if (startup_id == NULL)
+    return 0;
+
+  timestr = g_strrstr (startup_id, "_TIME");
+  if (timestr == NULL)
+    return 0;
+
+  timestr += 5;
+  errno = 0;
+  timestamp = (guint32) strtoul (timestr, &end, 0);
+  if (end == timestr || errno != 0)
+    return 0;
+
+  return timestamp;
 }
 
 
@@ -1167,7 +1173,14 @@ terminal_app_open_window (TerminalApp *app,
         gtk_window_iconify (GTK_WINDOW (window));
 
       if (attr->startup_id != NULL)
-        gtk_window_set_startup_id (GTK_WINDOW (window), attr->startup_id);
+        {
+          guint32 startup_timestamp = terminal_app_timestamp_from_startup_id (attr->startup_id);
+
+          gtk_window_set_startup_id (GTK_WINDOW (window), attr->startup_id);
+          if (startup_timestamp != 0)
+            g_object_set_data (G_OBJECT (window), "startup-timestamp",
+                               GUINT_TO_POINTER (startup_timestamp));
+        }
 
       if (attr->icon != NULL)
         {
