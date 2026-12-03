@@ -3783,6 +3783,11 @@ terminal_window_panes_layout_restore_idle (gpointer user_data)
 
 
 
+/* ------------------------------------------------------------------ */
+/* Split-pane actions (fork)                                          */
+/* Split the active pane, start tmux in it, close/focus/move panes.  */
+/* ------------------------------------------------------------------ */
+
 static gboolean
 terminal_window_action_split (TerminalWindow *window,
                               GtkOrientation orientation)
