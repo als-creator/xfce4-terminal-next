@@ -33,6 +33,13 @@ G_BEGIN_DECLS
   " \\; set -g allow-passthrough on" \
   " \\; set -g window-size latest"
 
+/**
+ * terminal_tmux_build_command:
+ * @command: user-configured tmux command, or %NULL/empty for the default.
+ *
+ * Returns a newly allocated command line to feed to the terminal. A leading
+ * space is prepended so shells typically keep it out of history.
+ */
 gchar *terminal_tmux_build_command (const gchar *command);
 
 G_END_DECLS

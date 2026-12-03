@@ -36,18 +36,23 @@ G_BEGIN_DECLS
 
 /* Whether the running session is Xfce, the only desktop that reads the
  * xfce4-keyboard-shortcuts channel this module writes. */
+/* Returns %TRUE when running inside an Xfce session. */
 gboolean
 terminal_shortcuts_is_xfce_session (void);
 
+/* Returns the current drop-down shortcut binding, or %NULL if none is set. */
 gchar *
 terminal_shortcuts_get_drop_down_binding (void);
 
+/* Returns the command already bound to @binding, or %NULL if free. */
 gchar *
 terminal_shortcuts_get_conflict (const gchar *binding);
 
+/* Registers @binding as the drop-down shortcut in the Xfce shortcuts channel. */
 gboolean
 terminal_shortcuts_set_drop_down_binding (const gchar *binding);
 
+/* Removes the drop-down shortcut binding from the Xfce shortcuts channel. */
 void
 terminal_shortcuts_remove_drop_down_binding (void);
 

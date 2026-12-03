@@ -617,6 +617,7 @@ static const GDBusInterfaceVTable terminal_status_notifier_vtable = {
 
 
 
+/* Returns %TRUE if a StatusNotifierWatcher is present on the session bus. */
 gboolean
 terminal_status_notifier_is_supported (void)
 {
@@ -655,6 +656,7 @@ terminal_status_notifier_is_supported (void)
 
 
 
+/* Creates and exports a StatusNotifierItem (and optional DBusMenu) on the session bus. */
 TerminalStatusNotifier *
 terminal_status_notifier_new (const TerminalStatusNotifierInfo *info)
 {
@@ -751,6 +753,7 @@ terminal_status_notifier_new (const TerminalStatusNotifierInfo *info)
 
 
 
+/* Unregisters D-Bus objects and frees the notifier. */
 void
 terminal_status_notifier_free (TerminalStatusNotifier *notifier)
 {
@@ -784,6 +787,7 @@ terminal_status_notifier_free (TerminalStatusNotifier *notifier)
 
 
 
+/* Updates the tray icon and notifies the host. */
 void
 terminal_status_notifier_set_icon (TerminalStatusNotifier *notifier,
                                    const gchar *icon_name)
@@ -797,6 +801,7 @@ terminal_status_notifier_set_icon (TerminalStatusNotifier *notifier,
 
 
 
+/* Updates the tooltip text and notifies the host. */
 void
 terminal_status_notifier_set_tooltip (TerminalStatusNotifier *notifier,
                                       const gchar *tooltip)
@@ -809,6 +814,7 @@ terminal_status_notifier_set_tooltip (TerminalStatusNotifier *notifier,
 }
 
 
+/* Updates a menu item label and emits ItemsPropertiesUpdated. */
 void
 terminal_status_notifier_menu_set_label (TerminalStatusNotifier *notifier,
                                          guint item_index,

@@ -119,9 +119,11 @@ gboolean
 terminal_panes_remove_screen (TerminalPanes *panes,
                               TerminalScreen *screen);
 
+/* Returns the screen that currently has keyboard focus inside @panes. */
 TerminalScreen *
 terminal_panes_get_active (TerminalPanes *panes);
 
+/* Marks @screen as the active pane and gives it focus. */
 void
 terminal_panes_set_active (TerminalPanes *panes,
                            TerminalScreen *screen);
@@ -133,10 +135,12 @@ terminal_panes_set_active (TerminalPanes *panes,
 GSList *
 terminal_panes_get_screens (TerminalPanes *panes);
 
+/* Returns %TRUE if @screen is a pane inside @panes. */
 gboolean
 terminal_panes_contains (TerminalPanes *panes,
                         TerminalScreen *screen);
 
+/* Returns the number of terminal panes in the tree. */
 guint
 terminal_panes_get_n_screens (TerminalPanes *panes);
 
