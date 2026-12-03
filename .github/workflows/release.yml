@@ -83,30 +83,30 @@ jobs:
           install -Dm644 packaging/xfce4-terminal-next-helper.desktop \
             stage/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop
 
-          cat > stage/install.sh <<'EOF'
-#!/bin/sh
-set -eu
-prefix="${PREFIX:-/usr/local}"
-src="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
-if [ "${1:-}" = "--user" ]; then
-  mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/xfce4/helpers"
-  cp "$src/usr/local/bin/xfce4-terminal-next" "$HOME/.local/bin/"
-  ln -sf xfce4-terminal-next "$HOME/.local/bin/xfce4-terminal"
-  sed "s|/usr/local/bin/xfce4-terminal-next|$HOME/.local/bin/xfce4-terminal-next|g" \
-    "$src/usr/local/share/applications/xfce4-terminal-next.desktop" > "$HOME/.local/share/applications/xfce4-terminal-next.desktop"
-  sed "s|xfce4-terminal-next|$HOME/.local/bin/xfce4-terminal-next|g" \
-    "$src/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop" > "$HOME/.local/share/xfce4/helpers/xfce4-terminal-next.desktop"
-  echo "Installed to ~/.local (add ~/.local/bin to PATH if needed)."
-  exit 0
-fi
-dest="${DESTDIR:-}$prefix"
-mkdir -p "$dest/bin" "$dest/share/applications" "$dest/share/xfce4/helpers"
-cp "$src/usr/local/bin/xfce4-terminal-next" "$dest/bin/"
-ln -sf xfce4-terminal-next "$dest/bin/xfce4-terminal"
-cp "$src/usr/local/share/applications/xfce4-terminal-next.desktop" "$dest/share/applications/"
-cp "$src/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop" "$dest/share/xfce4/helpers/"
-echo "Installed to $dest (run with sudo for system-wide install)."
-EOF
+          cat <<'SCRIPT' | sed 's/^          //' > stage/install.sh
+          #!/bin/sh
+          set -eu
+          prefix="${PREFIX:-/usr/local}"
+          src="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
+          if [ "${1:-}" = "--user" ]; then
+            mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/xfce4/helpers"
+            cp "$src/usr/local/bin/xfce4-terminal-next" "$HOME/.local/bin/"
+            ln -sf xfce4-terminal-next "$HOME/.local/bin/xfce4-terminal"
+            sed "s|/usr/local/bin/xfce4-terminal-next|$HOME/.local/bin/xfce4-terminal-next|g" \
+              "$src/usr/local/share/applications/xfce4-terminal-next.desktop" > "$HOME/.local/share/applications/xfce4-terminal-next.desktop"
+            sed "s|xfce4-terminal-next|$HOME/.local/bin/xfce4-terminal-next|g" \
+              "$src/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop" > "$HOME/.local/share/xfce4/helpers/xfce4-terminal-next.desktop"
+            echo "Installed to ~/.local (add ~/.local/bin to PATH if needed)."
+            exit 0
+          fi
+          dest="${DESTDIR:-}$prefix"
+          mkdir -p "$dest/bin" "$dest/share/applications" "$dest/share/xfce4/helpers"
+          cp "$src/usr/local/bin/xfce4-terminal-next" "$dest/bin/"
+          ln -sf xfce4-terminal-next "$dest/bin/xfce4-terminal"
+          cp "$src/usr/local/share/applications/xfce4-terminal-next.desktop" "$dest/share/applications/"
+          cp "$src/usr/local/share/xfce4/helpers/xfce4-terminal-next.desktop" "$dest/share/xfce4/helpers/"
+          echo "Installed to $dest (run with sudo for system-wide install)."
+          SCRIPT
           chmod +x stage/install.sh
 
           mkdir -p dist
