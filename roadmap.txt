@@ -1,0 +1,27 @@
+## В работе
+
+## Планируется
+
+- [de-x11-00] Подготовка: зафиксировать цель (убрать xfconf/libxfce4ui/libxfce4util/libxfce4kbd-private, конфиг в файле, сохранить текущую функциональность); создать ветку работы; снять базовые проверки (сборка, run-all.sh, ручные сценарии drop-down/горячих клавиш/настроек).
+- [de-x11-01] Инвентаризация зависимостей: финализировать таблицу замен для каждого символа/вызова xfconf, libxfce4ui, libxfce4util, libxfce4kbd-private (файлы, API, GTK/GLib аналог, риск).
+- [de-x11-02] Формат конфига: выбрать путь `~/.config/xfce4-terminal-next/terminalrc` (GKeyFile/INI), описать группы/ключи, дефолты, типы, версионирование формата (`[Configuration]`, `FormatVersion=1`).
+- [de-x11-03] Backend настроек: переписать `terminal/terminal-preferences.c` с xfconf на GKeyFile; сохранить GObject-свойства/notify, загрузку дефолтов, валидацию, атомарную запись (tmp+rename), обработку ошибок.
+- [de-x11-04] Live reload конфига: добавить `GFileMonitor` на файл конфига; при внешнем изменении перечитывать и эмитировать notify только для изменившихся свойств; защита от циклов self-write.
+- [de-x11-05] Миграция xfconf: при первом запуске, если нового конфига нет и доступен xfconf-канал `xfce4-terminal`, однократно импортировать настройки; логировать/тихо пропускать недоступный xfconf; после успешной миграции писать terminalrc.
+- [de-x11-06] Замена libxfce4util: `xfce_spawn*` -> GLib/GIO spawn/launch; `xfce_rc`/ресурсы -> GKeyFile/GResource/GLib пути; мелкие утилиты (`xfce_str_is_empty` и т.п.) -> GLib эквиваленты или локальные static inline.
+- [de-x11-07] Замена libxfce4ui диалогов: `XfceTitledDialog`/`xfce_dialog_show_help|error|confirm` -> `GtkDialog`/`GtkMessageDialog`/`gtk_show_uri`/локальные хелперы; сохранить доступность с клавиатуры и тексты.
+- [de-x11-08] Замена libxfce4ui меню/действий: `XfceGtkActionEntry`/`xfce_gtk_menu*`/`xfce_gtk_accel_map_add_entries` -> GTK `GAction`/`GtkBuilder`/accel map или собственный компактный слой совместимости; затрагивает `terminal-window.c`, `terminal-window-dropdown.c`, `terminal-widget.c`, `terminal-app.c`.
+- [de-x11-09] Замена libxfce4ui экран/monitor-хелперов: `xfce_gdk_screen_get_active`, screen/monitor утилиты -> GDK (`gdk_display_get_default`, `gdk_display_get_monitor_at_window`, `gdk_monitor_get_geometry` и т.п.); проверить multi-monitor и dropdown.
+- [de-x11-10] Замена libxfce4kbd-private: убрать `XfceShortcutsEditor`; реализовать простой GTK-редактор горячих клавиш в диалоге настроек (список действий, фильтр, захват клавиши, сброс, конфликт), сохранить загрузку/сохранение accelmap.
+- [de-x11-11] Session management: оставить `libxfce4session-client` опциональным через feature flag; проверить fallback без него (особенно Wayland); документировать ограничение.
+- [de-x11-12] Сборка: удалить обязательные deps libxfce4ui/libxfce4util/libxfconf/libxfce4kbd-private из `meson.build`/`terminal/meson.build`; обновить опции, feature_cflags, pkg-config names; проверить `meson setup/build/test`.
+- [de-x11-13] Packaging/docs: обновить PKGBUILD/packaging/README/BUILD-инструкции под новые зависимости и путь конфига; описать миграцию с xfconf.
+- [de-x11-14] Тесты: добавить/адаптировать стенды на изолированный `XDG_CONFIG_HOME`; проверить настройки, live reload, миграцию, shortcuts editor, drop-down, multi-monitor, X11/Wayland, session fallback.
+- [de-x11-15] Регрессия и чистка: grep по `xfconf|libxfce4ui|libxfce4util|xfce_` (кроме допустимых имён/истории), удалить мёртвый код, обновить CONTEXT.md и roadmap статус.
+
+- [gpu-00] GPU ускорение: исследование (отдельный этап после DE-независимости): оценить путь GTK4 + VTE 0.7x/GTK4 (GSK GPU renderer) как основной; зафиксировать несовместимости VTE2.91->VTE-gtk4, GTK3->GTK4.
+- [gpu-01] GPU: прототип ветки `gtk4-port` — поднять сборку с `gtk4` и `vte-2.91-gtk4` (имена пакетов проверить), заменить устаревшие GTK3 API (GdkScreen, GtkStyleContext детали, event model, GtkMenu/GtkAction и т.д.).
+- [gpu-02] GPU: перепроверить rendering path — VTE/GTK4 должен использовать GSK; измерить прокрутку/вывод (vtebench, cat large file, latency) на X11/Wayland, сравнить с GTK3 билдом.
+- [gpu-03] GPU: fallback/риски — оценить потери XEmbed/некоторых X11-специфичных трюков; решить стратегию: отдельная ветка GTK4 или dual-build; документировать ограничения.
+
+## Готово
