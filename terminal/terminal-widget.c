@@ -117,6 +117,9 @@ terminal_widget_open_uri (TerminalWidget *widget,
 static void
 terminal_widget_update_highlight_urls (TerminalWidget *widget);
 static gboolean
+terminal_widget_action_mods_held (TerminalWidget *widget,
+                                  TerminalWidgetAction action);
+static gboolean
 terminal_widget_action_shift_scroll_up (TerminalWidget *widget);
 static gboolean
 terminal_widget_action_shift_scroll_down (TerminalWidget *widget);
@@ -678,6 +681,17 @@ terminal_widget_drag_data_received (GtkWidget *widget,
   gchar *text;
   gint n;
   GtkWidget *screen;
+  /* exclude non-ASCII characters from escaping below */
+  const gchar *excluded =
+    "\"\\"
+    "\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8a\x8b\x8c\x8d\x8e\x8f"
+    "\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9a\x9b\x9c\x9d\x9e\x9f"
+    "\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad\xae\xaf"
+    "\xb0\xb1\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xbb\xbc\xbd\xbe\xbf"
+    "\xc0\xc1\xc2\xc3\xc4\xc5\xc6\xc7\xc8\xc9\xca\xcb\xcc\xcd\xce\xcf"
+    "\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd7\xd8\xd9\xda\xdb\xdc\xdd\xde\xdf"
+    "\xe0\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xeb\xec\xed\xee\xef"
+    "\xf0\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9\xfa\xfb\xfc\xfd\xfe\xff";
 
   switch (info)
     {
@@ -686,12 +700,13 @@ terminal_widget_drag_data_received (GtkWidget *widget,
     case TARGET_COMPOUND_TEXT:
     case TARGET_TEXT:
       text = (gchar *) gtk_selection_data_get_text (selection_data);
-      if (G_LIKELY (text != NULL))
+      if (G_LIKELY (!xfce_str_is_empty (text)))
         {
-          if (G_LIKELY (*text != '\0'))
-            vte_terminal_feed_child (VTE_TERMINAL (widget), text, strlen (text));
-          g_free (text);
+          gchar *escaped = g_strescape (text, excluded);
+          vte_terminal_feed_child (VTE_TERMINAL (widget), escaped, strlen (escaped));
+          g_free (escaped);
         }
+      g_free (text);
       break;
 
     case TARGET_TEXT_PLAIN:
@@ -702,9 +717,10 @@ terminal_widget_drag_data_received (GtkWidget *widget,
         }
       else
         {
-          vte_terminal_feed_child (VTE_TERMINAL (widget),
-                                   (const gchar *) gtk_selection_data_get_data (selection_data),
-                                   gtk_selection_data_get_length (selection_data));
+          text = (gchar *) gtk_selection_data_get_data (selection_data);
+          gchar *escaped = g_strescape (text, excluded);
+          vte_terminal_feed_child (VTE_TERMINAL (widget), escaped, strlen (escaped));
+          g_free (escaped);
         }
       break;
 
@@ -858,6 +874,40 @@ terminal_widget_key_press_event (GtkWidget *widget,
       return TRUE;
     }
 
+  /* Only override Shift-Enter; leave other modified Enter keys to VTE. */
+  const GdkModifierType modifiers = gtk_accelerator_get_default_mod_mask ()
+                                    | GDK_SUPER_MASK | GDK_HYPER_MASK | GDK_META_MASK | GDK_MOD4_MASK;
+  if ((event->keyval == GDK_KEY_Return || event->keyval == GDK_KEY_KP_Enter)
+      && (event->state & modifiers) == GDK_SHIFT_MASK
+      && vte_terminal_get_input_enabled (VTE_TERMINAL (widget)))
+    {
+      TerminalShiftEnterBinding binding;
+      const gchar *sequence = NULL;
+
+      g_object_get (G_OBJECT (TERMINAL_WIDGET (widget)->preferences),
+                    "binding-shift-enter", &binding, NULL);
+
+      switch (binding)
+        {
+        case TERMINAL_SHIFT_ENTER_BINDING_CSI_U:
+          sequence = "\033[13;2u";
+          break;
+
+        case TERMINAL_SHIFT_ENTER_BINDING_LF:
+          sequence = "\n";
+          break;
+
+        default:
+          break;
+        }
+
+      if (sequence != NULL)
+        {
+          vte_terminal_feed_child (VTE_TERMINAL (widget), sequence, strlen (sequence));
+          return TRUE;
+        }
+    }
+
   return (*GTK_WIDGET_CLASS (terminal_widget_parent_class)->key_press_event) (widget, event);
 }
 
@@ -977,10 +1027,42 @@ terminal_widget_update_highlight_urls (TerminalWidget *widget)
 
 
 
+/* GTK may activate an accelerator although not all of its modifiers are held:
+ * modifiers "consumed" by the key translation are ignored when matching, so
+ * with a key type that also uses Shift, ISO_Level5_Shift + e producing Up
+ * activates <Shift>Up. Check the actual modifier state, and let the key fall
+ * through to VTE otherwise. See
+ * https://gitlab.xfce.org/apps/xfce4-terminal/-/issues/261 */
+static gboolean
+terminal_widget_action_mods_held (TerminalWidget *widget,
+                                  TerminalWidgetAction action)
+{
+  const XfceGtkActionEntry *entry = get_action_entry (action);
+  GdkModifierType accel_mods;
+  GdkModifierType state;
+  GtkAccelKey key;
+
+  if (entry == NULL || !gtk_accel_map_lookup_entry (entry->accel_path, &key))
+    return TRUE;
+
+  if (!gtk_get_current_event_state (&state))
+    return TRUE;
+
+  gdk_keymap_add_virtual_modifiers (gdk_keymap_get_for_display (gtk_widget_get_display (GTK_WIDGET (widget))), &state);
+  accel_mods = key.accel_mods & gtk_accelerator_get_default_mod_mask ();
+
+  return (state & accel_mods) == accel_mods;
+}
+
+
+
 static gboolean
 terminal_widget_action_scroll_page_up (TerminalWidget *widget)
 {
   GtkAdjustment *adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
+
+  if (!terminal_widget_action_mods_held (widget, TERMINAL_WIDGET_ACTION_SCROLL_PAGE_UP))
+    return FALSE;
 
   gtk_adjustment_set_value (adjustment, gtk_adjustment_get_value (adjustment) - gtk_adjustment_get_page_size (adjustment));
   return TRUE;
@@ -993,6 +1075,9 @@ terminal_widget_action_scroll_page_down (TerminalWidget *widget)
 {
   GtkAdjustment *adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
 
+  if (!terminal_widget_action_mods_held (widget, TERMINAL_WIDGET_ACTION_SCROLL_PAGE_DOWN))
+    return FALSE;
+
   gtk_adjustment_set_value (adjustment, gtk_adjustment_get_value (adjustment) + gtk_adjustment_get_page_size (adjustment));
   return TRUE;
 }
@@ -1003,6 +1088,9 @@ static gboolean
 terminal_widget_action_shift_scroll_up (TerminalWidget *widget)
 {
   GtkAdjustment *adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
+
+  if (!terminal_widget_action_mods_held (widget, TERMINAL_WIDGET_ACTION_SCROLL_UP))
+    return FALSE;
 
   gtk_adjustment_set_value (adjustment, gtk_adjustment_get_value (adjustment) - 1);
   return TRUE;
@@ -1015,6 +1103,9 @@ terminal_widget_action_shift_scroll_down (TerminalWidget *widget)
 {
   GtkAdjustment *adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
   gdouble value;
+
+  if (!terminal_widget_action_mods_held (widget, TERMINAL_WIDGET_ACTION_SCROLL_DOWN))
+    return FALSE;
 
   value = MIN (gtk_adjustment_get_value (adjustment) + 1, gtk_adjustment_get_upper (adjustment) - gtk_adjustment_get_page_size (adjustment));
   gtk_adjustment_set_value (adjustment, value);

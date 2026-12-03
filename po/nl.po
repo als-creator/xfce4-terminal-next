@@ -5,14 +5,14 @@
 # Translators:
 # Benedikt Meurer <benny@xfce.org>, 2004
 # Jasper Huijsmans <jasper@xfce.org>, 2005
-# Pjotr <pjotrvertaalt@gmail.com>, 2013-2014,2016-2025
+# Pjotr <pjotrvertaalt@gmail.com>, 2013-2014,2016-2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Apps\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-06-11 00:56+0200\n"
+"POT-Creation-Date: 2026-11-11 00:57+0100\n"
 "PO-Revision-Date: 2013-07-03 18:42+0000\n"
-"Last-Translator: Pjotr <pjotrvertaalt@gmail.com>, 2013-2014,2016-2025\n"
+"Last-Translator: Pjotr <pjotrvertaalt@gmail.com>, 2013-2014,2016-2026\n"
 "Language-Team: Dutch (http://app.transifex.com/xfce/xfce-apps/language/nl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -52,129 +52,129 @@ msgstr "Wit op zwart"
 msgid "XTerm"
 msgstr "XTerm"
 
-#: terminal/main.c:107
+#: terminal/main.c:109
 msgid "Usage:"
 msgstr "Gebruik:"
 
-#: terminal/main.c:107
+#: terminal/main.c:109
 msgid "OPTION"
 msgstr "OPTIE"
 
-#: terminal/main.c:112
+#: terminal/main.c:114
 msgid "General Options"
 msgstr "Algemene opties"
 
 #. parameter of --default-display
 #. parameter of --display
-#: terminal/main.c:114 terminal/main.c:151
+#: terminal/main.c:116 terminal/main.c:153
 msgid "display"
 msgstr "scherm"
 
 #. parameter of --default-working-directory
 #. parameter of --working-directory
-#: terminal/main.c:116 terminal/main.c:137
+#: terminal/main.c:118 terminal/main.c:139
 msgid "directory"
 msgstr "map"
 
-#: terminal/main.c:120
+#: terminal/main.c:122
 msgid "Window or Tab Separators"
 msgstr "Venster- of tabbladscheidingen"
 
-#: terminal/main.c:127
+#: terminal/main.c:129
 msgid "Tab Options"
 msgstr "Tabbladopties"
 
 #. parameter of --command
-#: terminal/main.c:129
+#: terminal/main.c:131
 msgid "command"
 msgstr "opdracht"
 
 #. parameter of --title
 #. parameter of --initial-title
-#: terminal/main.c:131 terminal/main.c:135
+#: terminal/main.c:133 terminal/main.c:137
 msgid "title"
 msgstr "titel"
 
 #. parameter of --dynamic-title-mode
-#: terminal/main.c:133
+#: terminal/main.c:135
 msgid "mode"
 msgstr "modus"
 
 #. parameter of --color-text
 #. parameter of --color-bg
-#: terminal/main.c:139 terminal/main.c:141
+#: terminal/main.c:141 terminal/main.c:143
 msgid "color"
 msgstr "kleur"
 
-#: terminal/main.c:149
+#: terminal/main.c:151
 msgid "Window Options"
 msgstr "Vensteropties"
 
 #. parameter of --geometry
-#: terminal/main.c:153
+#: terminal/main.c:155
 msgid "geometry"
 msgstr "geometrie"
 
 #. parameter of --role
-#: terminal/main.c:155
+#: terminal/main.c:157
 msgid "role"
 msgstr "rol"
 
 #. parameter of --startup-id
-#: terminal/main.c:157
+#: terminal/main.c:159
 msgid "string"
-msgstr "tekstsnoer"
+msgstr "tekenreeks"
 
 #. parameter of --icon
-#: terminal/main.c:159
+#: terminal/main.c:161
 msgid "icon"
 msgstr "pictogram"
 
 #. parameter of --font
-#: terminal/main.c:161
+#: terminal/main.c:163
 msgid "font"
 msgstr "lettertype"
 
 #. parameter of --zoom
-#: terminal/main.c:163
+#: terminal/main.c:165
 msgid "zoom"
 msgstr "vergrotingsfactor"
 
 #. parameter of --class
-#: terminal/main.c:165
+#: terminal/main.c:167
 msgid "class"
 msgstr "klasse"
 
-#: terminal/main.c:167
+#: terminal/main.c:169
 #, c-format
 msgid "See the %s man page for full explanation of the options above."
 msgstr "Bekijk de %s man-pagina voor volledige uitleg van de bovenstaande opties."
 
-#: terminal/main.c:201 xfce4-terminal.desktop.in:4
+#: terminal/main.c:212 xfce4-terminal.desktop.in:4
 msgid "Xfce Terminal"
 msgstr "Xfce-terminalvenster"
 
-#: terminal/main.c:213
+#: terminal/main.c:234
 msgid "The Xfce development team. All rights reserved."
 msgstr "De Xfce-ontwikkelploeg. Alle rechten voorbehouden."
 
-#: terminal/main.c:214
+#: terminal/main.c:235
 msgid "Written by Benedikt Meurer <benny@xfce.org>,"
 msgstr "Geschreven door Benedikt Meurer <benny@xfce.org>,"
 
-#: terminal/main.c:215
+#: terminal/main.c:236
 msgid "Nick Schermer <nick@xfce.org>,"
 msgstr "Nick Schermer <nick@xfce.org>,"
 
-#: terminal/main.c:216
+#: terminal/main.c:237
 msgid "Igor Zakharov <f2404@yandex.ru>,"
 msgstr "Igor Zakharov <f2404@yandex.ru>,"
 
-#: terminal/main.c:217
+#: terminal/main.c:238
 msgid "Sergios - Anestis Kefalidis <sergioskefalidis@gmail.com>."
 msgstr "Sergios - Anestis Kefalidis <sergioskefalidis@gmail.com>."
 
-#: terminal/main.c:218
+#: terminal/main.c:239
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "Gelieve fouten te melden aan <%s>."
@@ -405,7 +405,7 @@ msgstr "Onbekende optie '%s'"
 
 #: terminal/terminal-preferences-dialog.c:226 xfce4-terminal.desktop.in:17
 msgid "Terminal Preferences"
-msgstr "Terminalvenster-voorkeuren"
+msgstr "Voorkeuren van Terminalvenster"
 
 #. add the "Close" button
 #: terminal/terminal-preferences-dialog.c:233
@@ -513,7 +513,7 @@ msgstr "Deze optie bepaalt of het terminalvenster automatisch omlaag schuift als
 
 #: terminal/terminal-preferences-dialog.c:396
 msgid "_Scroll on keystroke"
-msgstr "Schuiven bij toetsaanslag"
+msgstr "Schuiven bij _toetsaanslag"
 
 #: terminal/terminal-preferences-dialog.c:400
 msgid ""
@@ -529,7 +529,7 @@ msgstr "_Kinetisch schuiven inschakelen"
 msgid ""
 "This controls whether scrolling \"coasts\" to a stop when releasing a "
 "touchpad or touchscreen."
-msgstr "Dit bepaalt of schuiven \"uitdrijft\" naar stilstand na het loslaten van een aanraakveld of aanraakscherm."
+msgstr "Dit bepaalt of schuiven 'uitdrijft' naar stilstand na het loslaten van een aanraakveld of aanraakscherm."
 
 #: terminal/terminal-preferences-dialog.c:423
 msgid "Scrollbar is:"
@@ -553,7 +553,7 @@ msgstr "Terugschuiven:"
 
 #: terminal/terminal-preferences-dialog.c:460
 msgid "_Unlimited Scrollback"
-msgstr "Onbeperkt terugschuiven"
+msgstr "_Onbeperkt terugschuiven"
 
 #: terminal/terminal-preferences-dialog.c:464
 msgid "This controls whether the terminal will have no limits on scrollback."
@@ -647,7 +647,7 @@ msgstr "Venster _altijd bovenaan houden"
 
 #: terminal/terminal-preferences-dialog.c:584
 msgid "_Show status icon in notification area"
-msgstr "Toon statuspictogram in meldingsgebied"
+msgstr "_Toon statuspictogram in meldingsgebied"
 
 #. section: Appearance & Animation
 #: terminal/terminal-preferences-dialog.c:593
@@ -678,7 +678,7 @@ msgstr "ms"
 
 #: terminal/terminal-preferences-dialog.c:684
 msgid "_Always show tabs"
-msgstr "Altijd tabbladen tonen"
+msgstr "_Altijd tabbladen tonen"
 
 #: terminal/terminal-preferences-dialog.c:694
 msgid "_Show window borders"
@@ -776,7 +776,7 @@ msgid "x height"
 msgstr "x hoogte"
 
 #: terminal/terminal-preferences-dialog.c:870
-#: terminal/terminal-preferences-dialog.c:1510 terminal/terminal-window.c:2842
+#: terminal/terminal-preferences-dialog.c:1535 terminal/terminal-window.c:2842
 msgid "Reset"
 msgstr "Terugzetten"
 
@@ -999,168 +999,187 @@ msgstr "Verenigbaarheid"
 
 #: terminal/terminal-preferences-dialog.c:1393
 msgid ""
-"These options may cause some applications to behave incorrectly.\n"
-"They are only here to allow you to work around certain applications\n"
-"and operating systems that expect different terminal behavior."
-msgstr "Deze opties kunnen bij sommige toepassingen onjuist gedrag\nveroorzaken. Ze zijn er alleen om u in staat te stellen om een\nnoodoplossing toe te passen als een toepassing ander gedrag\nverwacht van de terminal."
+"These options may cause some applications to behave incorrectly. They are "
+"only here to allow you to work around certain applications and operating "
+"systems that expect different terminal behavior."
+msgstr "Deze opties zouden ervoor kunnen zorgen dat bepaalde toepassingen zich niet correct gedragen. Ze zijn er alleen maar om u in staat te stellen om te kunnen omgaan met bepaalde toepassingen en besturingssystemen die een ander terminalgedrag verwachten."
 
-#: terminal/terminal-preferences-dialog.c:1406
+#: terminal/terminal-preferences-dialog.c:1408
 msgid "Backspace key generates:"
 msgstr "De Backspacetoets genereert:"
 
-#: terminal/terminal-preferences-dialog.c:1412
-#: terminal/terminal-preferences-dialog.c:1435
+#: terminal/terminal-preferences-dialog.c:1414
+#: terminal/terminal-preferences-dialog.c:1437
 msgid "Auto-detect"
 msgstr "Automatisch detecteren"
 
-#: terminal/terminal-preferences-dialog.c:1413
-#: terminal/terminal-preferences-dialog.c:1436
+#: terminal/terminal-preferences-dialog.c:1415
+#: terminal/terminal-preferences-dialog.c:1438
 msgid "ASCII Del"
 msgstr "ASCII Del"
 
-#: terminal/terminal-preferences-dialog.c:1414
-#: terminal/terminal-preferences-dialog.c:1437
+#: terminal/terminal-preferences-dialog.c:1416
+#: terminal/terminal-preferences-dialog.c:1439
 msgid "Escape sequence"
 msgstr "Ontsnappings-sequentie"
 
-#: terminal/terminal-preferences-dialog.c:1415
-#: terminal/terminal-preferences-dialog.c:1438
+#: terminal/terminal-preferences-dialog.c:1417
+#: terminal/terminal-preferences-dialog.c:1440
 msgid "Control-H"
 msgstr "Control-H"
 
-#: terminal/terminal-preferences-dialog.c:1416
-#: terminal/terminal-preferences-dialog.c:1439
+#: terminal/terminal-preferences-dialog.c:1418
+#: terminal/terminal-preferences-dialog.c:1441
 msgid "Erase TTY"
 msgstr "Wis TTY"
 
-#: terminal/terminal-preferences-dialog.c:1429
+#: terminal/terminal-preferences-dialog.c:1431
 msgid "Delete key generates:"
 msgstr "De Deletetoets genereert:"
 
-#: terminal/terminal-preferences-dialog.c:1452
+#: terminal/terminal-preferences-dialog.c:1454
+msgid "Shift-Enter generates:"
+msgstr "Shift-Enter roept op:"
+
+#: terminal/terminal-preferences-dialog.c:1460
+msgid "No special treatment"
+msgstr "Geen speciale behandeling"
+
+#: terminal/terminal-preferences-dialog.c:1462
+msgid "LF (Control-J)"
+msgstr "LF (Ctrl-J)"
+
+#: terminal/terminal-preferences-dialog.c:1466
+msgid ""
+"CSI u sends a distinct Shift-Enter key sequence. LF sends the same character"
+" as Control-J. The application determines whether this inserts a newline or "
+"submits input."
+msgstr "CSI u verzendt een specifieke toetscombinatie voor Shift-Enter. LF verzendt hetzelfde teken als Ctrl-J. De toepassing bepaalt of dit een nieuwe regel invoegt of invoer indient."
+
+#: terminal/terminal-preferences-dialog.c:1477
 msgid "Ambiguous-width characters:"
 msgstr "Tekens met dynamische breedte:"
 
-#: terminal/terminal-preferences-dialog.c:1458
+#: terminal/terminal-preferences-dialog.c:1483
 msgid "Narrow"
 msgstr "Smal"
 
-#: terminal/terminal-preferences-dialog.c:1459
+#: terminal/terminal-preferences-dialog.c:1484
 msgid "Wide"
 msgstr "Breed"
 
-#: terminal/terminal-preferences-dialog.c:1473
+#: terminal/terminal-preferences-dialog.c:1498
 msgid "Reset compatibility options to defaults"
 msgstr "Zet verenigbaarheidsopties terug op de standaard"
 
 #. * Advanced
-#: terminal/terminal-preferences-dialog.c:1484
+#: terminal/terminal-preferences-dialog.c:1509
 msgid "Advanced"
 msgstr "Geavanceerd"
 
 #. section: Double Click
-#: terminal/terminal-preferences-dialog.c:1492
+#: terminal/terminal-preferences-dialog.c:1517
 msgid "Double Click"
 msgstr "Dubbelklikken"
 
-#: terminal/terminal-preferences-dialog.c:1494
+#: terminal/terminal-preferences-dialog.c:1519
 msgid "Consider the following characters part of a word when double clicking:"
 msgstr "Beschouw de volgende tekens als deel van een woord bij dubbelklikken:"
 
 #. section: Encoding
-#: terminal/terminal-preferences-dialog.c:1518
+#: terminal/terminal-preferences-dialog.c:1543
 msgid "Encoding"
 msgstr "Codering"
 
-#: terminal/terminal-preferences-dialog.c:1520
+#: terminal/terminal-preferences-dialog.c:1545
 msgid "Default character encoding"
 msgstr "Standaard-tekencodering"
 
 #. section: Shortcuts
 #. * Shortcuts
-#: terminal/terminal-preferences-dialog.c:1544
-#: terminal/terminal-preferences-dialog.c:1673
+#: terminal/terminal-preferences-dialog.c:1569
+#: terminal/terminal-preferences-dialog.c:1698
 msgid "Shortcuts"
 msgstr "Sneltoetsen"
 
-#: terminal/terminal-preferences-dialog.c:1546
+#: terminal/terminal-preferences-dialog.c:1571
 msgid "_Disable all menu access keys (such as Alt + f)"
 msgstr "Schakel alle menutoegangstoetsen uit (zoals Alt + f)"
 
-#: terminal/terminal-preferences-dialog.c:1556
+#: terminal/terminal-preferences-dialog.c:1581
 msgid "_Disable menu shortcut key (F10 by default)"
 msgstr "Schakel de menusneltoets uit (standaard F10)"
 
 #. section: Misc
-#: terminal/terminal-preferences-dialog.c:1565
+#: terminal/terminal-preferences-dialog.c:1590
 msgid "Misc"
 msgstr "Divers"
 
-#: terminal/terminal-preferences-dialog.c:1567
+#: terminal/terminal-preferences-dialog.c:1592
 msgid "_Use middle mouse click to close tabs"
 msgstr "Gebruik middelste muisklik voor het sluiten van tabbladen"
 
-#: terminal/terminal-preferences-dialog.c:1577
+#: terminal/terminal-preferences-dialog.c:1602
 msgid "Underline urls on mouseover"
 msgstr "Webadressen onderstrepen als muispijl erop rust"
 
-#: terminal/terminal-preferences-dialog.c:1587
+#: terminal/terminal-preferences-dialog.c:1612
 msgid "_Use middle mouse click to open urls"
 msgstr "Gebruik middelste muisklik om webadressen te openen"
 
-#: terminal/terminal-preferences-dialog.c:1599
+#: terminal/terminal-preferences-dialog.c:1624
 msgid "Enable OSC 8 Hyperlinks"
 msgstr "OSC 8-snelkoppelingen inschakelen"
 
-#: terminal/terminal-preferences-dialog.c:1600
+#: terminal/terminal-preferences-dialog.c:1625
 msgid ""
 "These are the links displayed when you run the 'ls --hyperlink' command, or "
 "by any other means using the OSC 8 escape sequence."
 msgstr "Dit zijn de koppelingen die worden getoond wanneer u de opdracht 'ls --hyperlink' uitvoert, of met elke andere manier die de OSC 8-escapesequentie gebruikt."
 
-#: terminal/terminal-preferences-dialog.c:1610
+#: terminal/terminal-preferences-dialog.c:1635
 msgid "_Auto-hide mouse pointer"
 msgstr "Verberg de muisaanwijzer automatisch"
 
-#: terminal/terminal-preferences-dialog.c:1620
+#: terminal/terminal-preferences-dialog.c:1645
 msgid "_Open new tab to the right of the active tab"
 msgstr "Open een nieuw tabblad rechts van het actieve tabblad"
 
-#: terminal/terminal-preferences-dialog.c:1630
+#: terminal/terminal-preferences-dialog.c:1655
 msgid "_Audible bell"
 msgstr "_Hoorbare bel"
 
-#: terminal/terminal-preferences-dialog.c:1640
+#: terminal/terminal-preferences-dialog.c:1665
 msgid "_Visual bell"
 msgstr "_Zichtbare bel"
 
-#: terminal/terminal-preferences-dialog.c:1650
+#: terminal/terminal-preferences-dialog.c:1675
 msgid "Right click action:"
 msgstr "Actie bij rechtsklik:"
 
-#: terminal/terminal-preferences-dialog.c:1656
+#: terminal/terminal-preferences-dialog.c:1681
 msgid "Context Menu"
 msgstr "Contextmenu"
 
-#: terminal/terminal-preferences-dialog.c:1657
+#: terminal/terminal-preferences-dialog.c:1682
 msgid "Paste clipboard"
 msgstr "Plak de inhoud van het klembord"
 
-#: terminal/terminal-preferences-dialog.c:1658
+#: terminal/terminal-preferences-dialog.c:1683
 msgid "Paste selection"
 msgstr "Plak selectie"
 
-#: terminal/terminal-preferences-dialog.c:1683
+#: terminal/terminal-preferences-dialog.c:1708
 msgid "Window"
 msgstr "Venster"
 
-#: terminal/terminal-preferences-dialog.c:1685
-#: terminal/terminal-preferences.c:1215
+#: terminal/terminal-preferences-dialog.c:1710
+#: terminal/terminal-preferences.c:1228
 msgid "Terminal"
 msgstr "Terminalvenster"
 
 #. default item + separator
-#: terminal/terminal-preferences-dialog.c:2094
+#: terminal/terminal-preferences-dialog.c:2119
 msgid "Select Preset"
 msgstr "Kies vooraf bepaalde instellingen"
 
@@ -1185,7 +1204,7 @@ msgid "Disable dialog (can be re-enabled in the Preferences)"
 msgstr "Dialoog uitschakelen (kan opnieuw worden ingeschakeld in de Voorkeuren)"
 
 #: terminal/terminal-screen.c:534 terminal/terminal-screen.c:929
-#: terminal/terminal-screen.c:2484
+#: terminal/terminal-screen.c:2491
 msgid "Untitled"
 msgstr "Zonder titel"
 
@@ -1199,7 +1218,7 @@ msgstr "Kan uw aanmeldscherm niet bepalen."
 
 #: terminal/terminal-screen.c:1550
 msgid "_Relaunch"
-msgstr "Herstarten"
+msgstr "_Herstarten"
 
 #: terminal/terminal-screen.c:1556
 #, c-format
@@ -1217,38 +1236,38 @@ msgstr "Het afgeleide proces werd afgebroken."
 
 #: terminal/terminal-screen.c:1566 terminal/terminal-window.c:1545
 msgid "Do _not ask me again"
-msgstr "Niet _nogmaals vragen"
+msgstr "_Niet nogmaals vragen"
 
-#: terminal/terminal-screen.c:1903
+#: terminal/terminal-screen.c:1910
 msgid "Warning: Potentially Unsafe Paste"
 msgstr "Waarschuwing: mogelijk onveilige plakactie"
 
-#: terminal/terminal-screen.c:1906
+#: terminal/terminal-screen.c:1913
 msgid ""
 "Pasting this text to the terminal may be dangerous as it looks like some "
 "commands may be executed, potentially involving root access ('sudo')."
-msgstr "Het plakken van deze tekst in het terminalvenster zou gevaarlijk kunnen zijn, aangezien het erop lijkt dat bepaalde opdrachten kunnen worden uitgevoerd, mogelijk met rootrecht ('sudo')."
+msgstr "Het plakken van deze tekst in het terminalvenster zou gevaarlijk kunnen zijn, aangezien het erop lijkt dat er bepaalde opdrachten kunnen worden uitgevoerd, mogelijk met rootrecht ('sudo')."
 
-#: terminal/terminal-screen.c:1909
+#: terminal/terminal-screen.c:1916
 msgid ""
 "Pasting this text to the terminal may be dangerous as it looks like some "
 "commands may be executed."
 msgstr "Plakken van deze tekst in een terminalvenster kan gevaarlijk zijn, omdat het erop lijkt dat er enkele opdrachten zouden kunnen worden uitgevoerd."
 
-#: terminal/terminal-screen.c:1921 terminal/terminal-window.c:1467
+#: terminal/terminal-screen.c:1928 terminal/terminal-window.c:1467
 #: terminal/terminal-window.c:3018
 msgid "_Cancel"
-msgstr "_Annuleren"
+msgstr "_Afbreken"
 
-#: terminal/terminal-screen.c:1924 terminal/terminal-window.c:522
+#: terminal/terminal-screen.c:1931 terminal/terminal-window.c:522
 msgid "_Paste"
 msgstr "_Plakken"
 
-#: terminal/terminal-screen.c:2108 terminal/terminal-screen.c:2186
+#: terminal/terminal-screen.c:2115 terminal/terminal-screen.c:2193
 msgid "Failed to execute child"
 msgstr "Kon afgeleid proces niet uitvoeren"
 
-#: terminal/terminal-screen.c:2817
+#: terminal/terminal-screen.c:2829
 msgid "Close this tab"
 msgstr "Dit tabblad sluiten"
 
@@ -1300,40 +1319,40 @@ msgstr "Stephan Arts <stephan@xfce.org>\nJasper Huijsmans <jasper@xfce.org>\nPjo
 msgid "Visit Xfce Terminal website"
 msgstr "Bezoek de webstek van Xfce Terminal"
 
-#: terminal/terminal-widget.c:181
+#: terminal/terminal-widget.c:184
 msgid "Scroll one line Up"
 msgstr "Schuif één regel omhoog"
 
-#: terminal/terminal-widget.c:191
+#: terminal/terminal-widget.c:194
 msgid "Scroll one line Down"
 msgstr "Schuif één regel omlaag"
 
-#: terminal/terminal-widget.c:201
+#: terminal/terminal-widget.c:204
 msgid "Scroll one Page Up"
 msgstr "Schuif één pagina omhoog"
 
-#: terminal/terminal-widget.c:211
+#: terminal/terminal-widget.c:214
 msgid "Scroll one Page Down"
 msgstr "Schuif één pagina omlaag"
 
-#: terminal/terminal-widget.c:488
+#: terminal/terminal-widget.c:491
 msgid "Copy Email Address"
 msgstr "Kopieer e-mailadres"
 
-#: terminal/terminal-widget.c:489
+#: terminal/terminal-widget.c:492
 msgid "Compose Email"
 msgstr "Stel e-mail op"
 
-#: terminal/terminal-widget.c:493 terminal/terminal-widget.c:499
+#: terminal/terminal-widget.c:496 terminal/terminal-widget.c:502
 msgid "Copy Link Address"
 msgstr "Kopieer adres van koppeling"
 
-#: terminal/terminal-widget.c:495 terminal/terminal-widget.c:500
+#: terminal/terminal-widget.c:498 terminal/terminal-widget.c:503
 msgid "Open Link"
 msgstr "Open koppeling"
 
 #. tell the user that we were unable to open the responsible application
-#: terminal/terminal-widget.c:902
+#: terminal/terminal-widget.c:940
 #, c-format
 msgid "Failed to open the URL '%s'"
 msgstr "Kon het webadres '%s' niet openen"
@@ -1344,11 +1363,11 @@ msgstr "Houd venster geopend wanneer het scherpstelling verliest"
 
 #: terminal/terminal-window-dropdown.c:661
 msgid "Drop-down Terminal"
-msgstr "Neerklap-terminalvenster"
+msgstr "Omlaagschuivend terminalvenster"
 
 #: terminal/terminal-window-dropdown.c:662
 msgid "Toggle Drop-down Terminal"
-msgstr "Schakel neerklap-terminalvenster"
+msgstr "Schakel omlaagschuivend terminalvenster om"
 
 #: terminal/terminal-window.c:402
 msgid "_File"
@@ -1364,7 +1383,7 @@ msgstr "Open een nieuw terminalvenster-tabblad"
 
 #: terminal/terminal-window.c:422
 msgid "Open T_erminal"
-msgstr "T_erminal openen"
+msgstr "T_erminalvenster openen"
 
 #: terminal/terminal-window.c:423
 msgid "Open a new terminal window"
@@ -1508,7 +1527,7 @@ msgstr "Zoe_ken..."
 
 #: terminal/terminal-window.c:693
 msgid "Search terminal contents"
-msgstr "Inhoud van terminal doorzoeken"
+msgstr "Inhoud van terminalvenster doorzoeken"
 
 #: terminal/terminal-window.c:702
 msgid "Find Ne_xt"
@@ -1790,7 +1809,7 @@ msgstr "Plakken"
 
 #: terminal/terminal-window.c:3883
 msgid "View Options"
-msgstr "Opties bekijken"
+msgstr "Weergave-opties"
 
 #: xfce4-terminal.desktop.in:5 xfce4-terminal.desktop.in:6
 msgid "Terminal Emulator"
