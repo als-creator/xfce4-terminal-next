@@ -644,10 +644,15 @@ terminal_widget_button_press_event (GtkWidget *widget,
       if (!committed)
         {
           TerminalRightClickAction action;
+          gboolean shift_forced_menu;
 
           g_object_get (G_OBJECT (TERMINAL_WIDGET (widget)->preferences), "misc-right-click-action", &action, NULL);
 
-          if (action == TERMINAL_RIGHT_CLICK_ACTION_CONTEXT_MENU)
+          /* Shift+RMB is the explicit terminal override: always show the
+           * context menu, even when the configured action is different. */
+          shift_forced_menu = (event->state & modifiers) == GDK_SHIFT_MASK;
+
+          if (shift_forced_menu || action == TERMINAL_RIGHT_CLICK_ACTION_CONTEXT_MENU)
             terminal_widget_context_menu (TERMINAL_WIDGET (widget),
                                           event->button, event->time,
                                           (GdkEvent *) event);
@@ -655,6 +660,7 @@ terminal_widget_button_press_event (GtkWidget *widget,
             g_signal_emit (G_OBJECT (widget), widget_signals[PASTE_CLIPBOARD_REQUEST], 0, NULL);
           else if (action == TERMINAL_RIGHT_CLICK_ACTION_PASTE_SELECTION)
             g_signal_emit (G_OBJECT (widget), widget_signals[PASTE_SELECTION_REQUEST], 0, NULL);
+          /* TERMINAL_RIGHT_CLICK_ACTION_NONE: do nothing. */
         }
     }
 

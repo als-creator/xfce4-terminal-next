@@ -100,7 +100,10 @@ typedef enum /*< enum,prefix=TERMINAL_RIGHT_CLICK_ACTION >*/
 {
   TERMINAL_RIGHT_CLICK_ACTION_CONTEXT_MENU,
   TERMINAL_RIGHT_CLICK_ACTION_PASTE_CLIPBOARD,
-  TERMINAL_RIGHT_CLICK_ACTION_PASTE_SELECTION
+  TERMINAL_RIGHT_CLICK_ACTION_PASTE_SELECTION,
+  /* Do not handle RMB in the terminal when the application did not consume it
+   * (mouse-reporting apps still receive it through VTE as usual). */
+  TERMINAL_RIGHT_CLICK_ACTION_NONE
 } TerminalRightClickAction;
 
 TerminalPreferences *
